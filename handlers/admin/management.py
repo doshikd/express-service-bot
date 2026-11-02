@@ -122,6 +122,7 @@ async def process_add_admin(message: Message, state: FSMContext, bot: Bot):
             parse_mode='HTML', 
             reply_markup=admin_reply_keyboard
         )
+        await state.clear()
 
 @router.message(RemoveAdminState.waiting_for_admin_id, F.text)
 async def process_remove_admin(message: Message, state: FSMContext, bot: Bot):
@@ -172,3 +173,4 @@ async def process_remove_admin(message: Message, state: FSMContext, bot: Bot):
             parse_mode='HTML', 
             reply_markup=admin_reply_keyboard
         )
+        await state.clear()
