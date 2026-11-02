@@ -1,7 +1,5 @@
-# utils/album_buffer.py
 # буферизация альбома
 
-from typing import List
 from aiogram.types import Message
 import asyncio
 

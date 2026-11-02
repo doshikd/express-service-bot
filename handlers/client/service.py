@@ -1,4 +1,3 @@
-# handlers/client/service.py
 # обработчики сервиса
 
 from aiogram import Router, F

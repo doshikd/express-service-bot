@@ -1,5 +1,3 @@
-# main.py
-
 import asyncio 
 from aiogram import Bot, Dispatcher
 from config import BOT_TOKEN, DATABASE_URL
@@ -8,7 +6,6 @@ from handlers.admin import router as admin_router
 from database import db
 from handlers.client import router as client_router
 from middlewares.admin_tracker import AdminTrackerMiddleware
-# from commands import set_commands
 
 async def main():
     await db.connect(DATABASE_URL)

@@ -1,8 +1,6 @@
-# keyboards/client/faq.py
 # клавиатуры для вопросов
 
 from aiogram.types import ReplyKeyboardMarkup, KeyboardButton
-
 
 faq_keyboard = ReplyKeyboardMarkup(
     keyboard=[

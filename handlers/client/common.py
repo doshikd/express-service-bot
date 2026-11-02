@@ -1,5 +1,3 @@
-# handlers/client/common.py
-
 from aiogram import Router, Bot
 from aiogram.filters import Command
 from aiogram.types import Message, InputMediaPhoto, InputMediaVideo, CallbackQuery

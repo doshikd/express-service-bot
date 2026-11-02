@@ -1,5 +1,3 @@
-# handlers/admin/stats.py
-
 from aiogram import Router, F 
 from aiogram.types import Message 
 from aiogram.fsm.context import FSMContext
@@ -8,7 +6,6 @@ from texts import AdminMessages, ClientMessages, BACK
 from keyboards.admin.common import reply_keyboard
 from keyboards.admin.stats import stats_keyboard
 from states.admin.stats import StatsStates
-# from config import ADMIN_IDS
 
 router = Router()
 

@@ -1,12 +1,9 @@
-# handlers/admin/mode_switcher.py
-
 from aiogram import Router
 from aiogram.filters import Command
 from aiogram.types import Message
 from aiogram.fsm.context import FSMContext 
 from keyboards.client.common import reply_keyboard as client_reply_keyboard
 from keyboards.admin.common import reply_keyboard as admin_reply_keyboard
-# from config import ADMIN_IDS
 from texts import AdminMessages, ClientMessages
 from database import db
 

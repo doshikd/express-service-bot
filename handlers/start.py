@@ -1,14 +1,12 @@
-# handlers/start.py
 # обработчик команды /start
 
 from aiogram import Bot, Router
-from aiogram.filters import Command, CommandStart
+from aiogram.filters import CommandStart
 from aiogram.types import Message
 from aiogram.fsm.context import FSMContext 
 from texts import get_greeting, ClientMessages, AdminMessages
 from keyboards.client.common import reply_keyboard as client_reply_keyboard
 from keyboards.admin.common import reply_keyboard as admin_reply_keyboard
-# from config import ADMIN_IDS
 from database import db
 from commands import set_commands
 

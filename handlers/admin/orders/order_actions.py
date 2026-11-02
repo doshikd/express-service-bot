@@ -1,4 +1,3 @@
-# handlers/admin/orders/order_actions.py
 # обработчики действий с заявками (статусы, удаление)
 
 from aiogram import Router, F, Bot
@@ -10,7 +9,6 @@ from database import db
 from texts import AdminMessages, STATUSES
 from .common import send_order_message, create_order_keyboard, format_order_text
 from utils.album_buffer import add_to_album_buffer
-# from config import ADMIN_IDS
 from states.admin.orders import OrdersStates
 from keyboards.client.common import reply_keyboard
 
@@ -176,7 +174,6 @@ async def process_rating(callback: CallbackQuery, state: FSMContext):
         skip_keyboard = ReplyKeyboardMarkup(
             keyboard=[[KeyboardButton(text="⏭ Пропустить")]], 
             resize_keyboard=True,
-            # one_time_keyboard=True # Клавиатура скроется после нажатия
         )
         
         await callback.message.answer(

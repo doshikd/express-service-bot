@@ -1,4 +1,3 @@
-# states/client/history.py
 # состояния для истории заявок
 
 from aiogram.fsm.state import State, StatesGroup

@@ -1,5 +1,3 @@
-# handlers/client/history.py
-
 from aiogram import Router, F, Bot
 from aiogram.types import Message, ReplyKeyboardRemove, CallbackQuery
 from aiogram.fsm.context import FSMContext 

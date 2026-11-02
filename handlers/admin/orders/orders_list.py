@@ -1,11 +1,9 @@
-# handlers/admin/orders/orders_list.py
 # обработчики список заявок (фильтров)
 
 from aiogram import Router, F
 from aiogram.types import Message
 from aiogram.fsm.context import FSMContext
 from database import db 
-# from config import ADMIN_IDS
 from keyboards.admin.orders_filter import orders_filter_keyboard
 from keyboards.admin.common import reply_keyboard
 from texts import AdminMessages, ClientMessages, BACK
@@ -49,8 +47,6 @@ async def show_orders_by_status(message: Message, state: FSMContext):
     if not orders:
         await message.answer(text=AdminMessages.ORDERS['no_orders'], parse_mode='HTML', reply_markup=orders_filter_keyboard)
         return 
-        
-    # await state.update_data(current_filter=message.text)
         
     for order in orders: 
         await send_order_message(message, order)

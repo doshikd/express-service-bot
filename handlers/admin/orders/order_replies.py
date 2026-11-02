@@ -1,5 +1,3 @@
-# handlers/admin/orders/order_replies.py
-
 from aiogram import Router, F, Bot
 from aiogram.types import Message, CallbackQuery, ReplyKeyboardMarkup, KeyboardButton, InputMediaPhoto, InputMediaVideo
 from aiogram.fsm.context import FSMContext
@@ -300,13 +298,3 @@ async def finish_reply_process(message: Message, state: FSMContext, bot: Bot, su
         await state.set_state(came_from_state)
     else:
         await state.clear()
-    
-    '''
-    # Удаляем сообщение об успехе через 3 сек, если это из списка
-    if current_state == ListOrdersStates.REPLY_FROM_LIST.state:
-        await asyncio.sleep(3)
-        try:
-            await success_msg.delete()
-        except:
-            pass
-    '''

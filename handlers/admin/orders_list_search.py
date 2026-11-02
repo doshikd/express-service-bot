@@ -1,5 +1,3 @@
-# handlers/admin/orders_list_search.py
-
 from aiogram import Router 
 from .orders import order_actions, order_media, order_replies, order_search, orders_list
 

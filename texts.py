@@ -1,4 +1,3 @@
-# texts.py
 # текста
 
 from datetime import datetime
@@ -32,8 +31,6 @@ BACK = '<tg-emoji emoji-id="5264727218734524899">🔄</tg-emoji> Возвращ�
 INVALID_PHONE = '📵 Неверный формат телефона. Пример: +79161234567'
 
 ORDER_NOT_FOUND = '<tg-emoji emoji-id="5465665476971471368">❌</tg-emoji> Заявка не найдена. Проверьте правильность данных'
-
-# NO_MEDIA = '❌ Не удалось загрузить вложения'
 
 INVALID_MEDIA = '⚠️ Ошибка при отправке медиа: {e}'
 
@@ -157,9 +154,6 @@ class ClientMessages:
     TRACKING = {
         'start': '<tg-emoji emoji-id="5424885441100782420">👀</tg-emoji> Введите номер заявки (например, Z-0101-1) или Ваш телефон',
         'no_orders': '<tg-emoji emoji-id="5462882007451185227">🚫</tg-emoji> Активных заявок не найдено',
-        # 'order_not_found': "❌ Заявка не найдена. Проверьте правильность данных",
-        # 'invalid_phone': "📵 Неверный формат телефона. Пример: +79161234567",
-        # 'tracking_error': "⚠️ Произошла ошибка при обработке запроса",
         'orders_header': "📋 Ваши <b>активные</b> заявки:",
         'order_details': """<tg-emoji emoji-id="5195443056878308525">🆔</tg-emoji> <code>{order_number}</code>
 <b>Статус:</b> {status_text}
@@ -178,9 +172,7 @@ class ClientMessages:
     HISTORY = {
         'start': '<tg-emoji emoji-id="5467539229468793355">📞</tg-emoji> Введите Ваш номер телефона',
         'no_orders': '<tg-emoji emoji-id="5465665476971471368">❌</tg-emoji> У Вас нет ни одной заявки',
-        # 'invalid_phone': '📵 Неверный формат телефона. Пример: +79161234567',
         'orders_history': '📋 <b>История Ваших заявок:</b>',
-        # 'year_header': "\n\n<b>——— {year} год ———</b>",
         'order_info': """<tg-emoji emoji-id="5195443056878308525">🆔</tg-emoji> <code>{order_number}</code>
 <tg-emoji emoji-id="5407025283456835913">📱</tg-emoji> Устройство: {device_type} {brand} {model}
 Статус: {status}
@@ -199,7 +191,6 @@ class ClientMessages:
         'ask_admin': "📩 Напишите Ваш вопрос или прикрепите фото/видео (если нужно), и я перешлю его администратору. Он ответит Вам в ближайшее время",
         'question_sent': '<tg-emoji emoji-id="5980965508432793259">✅</tg-emoji> Ваш вопрос отправлен администратору! Ожидайте ответа',
         'question_sent_media': '\n\n<tg-emoji emoji-id="5377844313575150051">📎</tg-emoji> Ваши медиа-файлы прикреплены к вопросу',
-        # 'admin_notified': "👤 Новый вопрос от пользователя:\n\n{question}\n\nID: {user_id}\nИмя: {user_name}",
         'invalid_input': "<b>⚠️ Пожалуйста, выберите вопрос из предложенных вариантов</b>\n\n",
         'invalid_ask_question_media': '⚠️ Пожалуйста, добавьте текст в подпись при отправке вопроса с медиа',
         'question_canceled': '🙅🏼‍♂️ Вопрос отменён',
@@ -240,7 +231,6 @@ class AdminMessages:
     ORDERS = {
         'filter_choice': '<tg-emoji emoji-id="5431736674147114227">🗂️</tg-emoji> Выберите фильтр для заявок',
         'no_orders': '<tg-emoji emoji-id="5465665476971471368">❌</tg-emoji> Нет заявок с таким статусом',
-        # 'no_media': '❌ Не удалось загрузить вложения',
         'back': 'Для возврата к заявке нажмите кнопку ниже <tg-emoji emoji-id="5470177992950946662">👇</tg-emoji>',
         'message_client': '<tg-emoji emoji-id="5470060791883374114">✍️</tg-emoji> <b>Отправьте ответ клиенту по заявке 📋 <code>{order_number}</code></b>\n\n Вы можете отправить текст, фото или видео с подписью',
         
@@ -253,7 +243,6 @@ class AdminMessages:
 
         'order_details_completed': '\n<tg-emoji emoji-id="5411520005386806155">🏁</tg-emoji> <b>Завершена:</b> {completed_at}',
         'media_caption': '📎 Вложения к заявке 📋 {order_number}',
-        # 'invalid_media': '⚠️ Ошибка при отправке медиа: {e}',
         'change_status': 'Статус Вашей заявки 📋 <code>{order_number}</code> изменён на: {status}',
         'status_update': 'Статус обновлён!',
         'admin_message': '📩 Сообщение от администратора по заявке 📋 <code>{order_number}</code>:\n\n{message}',

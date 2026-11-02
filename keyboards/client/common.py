@@ -1,8 +1,6 @@
-# keyboards/client/common.py
 # общая клавиатура (главное меню)
 
 from aiogram.types import ReplyKeyboardMarkup, KeyboardButton
-
 
 reply_keyboard = ReplyKeyboardMarkup(
     keyboard=[

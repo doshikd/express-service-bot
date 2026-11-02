@@ -1,5 +1,3 @@
-# handlers/admin/management.py
-
 from aiogram import Router, F, Bot
 from aiogram.types import Message, ReplyKeyboardRemove
 from aiogram.fsm.context import FSMContext

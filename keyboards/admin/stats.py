@@ -1,5 +1,3 @@
-# keyboards/admin/stats.py
-
 from aiogram.types import ReplyKeyboardMarkup, KeyboardButton
 
 stats_keyboard = ReplyKeyboardMarkup(

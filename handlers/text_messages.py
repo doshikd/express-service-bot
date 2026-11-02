@@ -1,4 +1,3 @@
-# handlers/text_messages.py
 # обработчик ВСЕХ текстовых сообщений
 
 from aiogram import Router, F

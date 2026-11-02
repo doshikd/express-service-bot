@@ -1,4 +1,3 @@
-# states/client/faq.py
 # состояния для вопросов
 
 from aiogram.fsm.state import State, StatesGroup

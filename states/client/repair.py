@@ -1,4 +1,3 @@
-# states/client/repair.py
 # состояния для ремонта
 
 from aiogram.fsm.state import State, StatesGroup

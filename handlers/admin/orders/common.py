@@ -1,4 +1,3 @@
-# handlers/admin/orders/common.py
 # общие обработчики заявок
 
 from aiogram.types import Message, CallbackQuery

@@ -1,5 +1,3 @@
-# handlers/client/__init__.py
-
 from .common import router as main_router
 from .repair import router as repair_router
 from .tracking import router as tracking_router

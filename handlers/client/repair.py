@@ -1,4 +1,3 @@
-# handlers/client/repair.py
 # обработчики для ремонта
 
 from aiogram import Router, F
@@ -103,21 +102,6 @@ async def process_custom_device(message: Message, state: FSMContext):
         await return_to_confirmation(message, state)
     else:
         await state.set_state(RepairOrder.CHOOSE_BRAND)
-    
-        '''
-        if any(word in custom_type.lower() for word in ['смартфон', 'телефон', 'phone', 'планшет', 'tablet']):
-            await message.answer(
-                text=Messages.REPAIR['brand_choice'],
-                parse_mode='HTML',
-                reply_markup=phone_tablet_brands_keyboard
-            )
-        elif any(word in custom_type.lower() for word in ['ноутбук', 'лэптоп', 'laptop', 'ноут']):
-            await message.answer(
-                text=Messages.REPAIR['brand_choice'],
-                parse_mode='HTML',
-                reply_markup=laptop_brands_keyboard
-            )
-        '''
 
         await message.answer(
             text=ClientMessages.REPAIR['enter_brand'],
@@ -397,25 +381,6 @@ async def process_contacts(message: Message, state: FSMContext):
 async def confirm_order(message: Message, state: FSMContext):
     data = await state.get_data()
     user = message.from_user
-    
-    '''
-    # разбивка контактных данных
-    contacts = data['contacts']
-    try:
-        # попытка разделить имя и телефон
-        parts = contacts.split()
-        if len(parts) >= 2:
-            # имя - часть до цифр
-            first_name = ' '.join(parts[:-1])
-            phone = parts[-1]
-        else:
-            # если только одна часть - считается, что это телефон
-            first_name = user.first_name or 'Не указано'
-            phone = contacts
-    except:
-        first_name = user.first_name or 'Не указано'
-        phone = contacts 
-    '''
         
     # получение id типа устройства
     device_type_id = data['device_type_id']
@@ -552,8 +517,8 @@ async def edit_contacts(message: Message, state: FSMContext):
     )
         
 async def return_to_confirmation(message: Message, state: FSMContext):
-    """возвращает к подтверждению заявки"""
-    # Убираем флаг редактирования
+    # возвращение к подтверждению заявки
+    # уборка флага редактирования
     await state.update_data(editing=False)
     await state.set_state(RepairOrder.CONFIRM_ORDER)
     

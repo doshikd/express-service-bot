@@ -1,4 +1,3 @@
-# handlers/admin/orders/order_media.py
 # обработчики работы с медиа
 
 from aiogram import Router, F, Bot
@@ -48,14 +47,6 @@ async def view_order_media(callback: CallbackQuery, bot: Bot, state: FSMContext)
             media_group.append(InputMediaPhoto(media=media_id))
         elif media_id.startswith('BAAC'):  # префикс для видео
             media_group.append(InputMediaVideo(media=media_id))
-    
-    '''        
-    if not media_group:
-        msg = await callback.message.answer(text=AdminMessages.ORDERS['no_media'])
-        await asyncio.sleep(2)
-        await msg.delete()
-        return
-    '''
     
     # добавление подписи к первому медиа
     media_group[0].caption = AdminMessages.ORDERS['media_caption'].format(order_number=order['order_number'])

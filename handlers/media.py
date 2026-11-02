@@ -1,4 +1,3 @@
-# handlers/media.py
 # обработчики для медиа
 
 from aiogram import Router, F

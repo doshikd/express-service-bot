@@ -1,5 +1,3 @@
-# handlers/client/tracking.py
-
 from aiogram import Router, F, Bot
 from aiogram.types import Message, ReplyKeyboardRemove, CallbackQuery
 from aiogram.fsm.context import FSMContext 
@@ -16,7 +14,7 @@ MOSCOW_TZ = pytz.timezone("Europe/Moscow")
 router = Router()
 
 def format_datetime_for_client(dt):
-    """формирование datetime с учётом московского часового пояса для клиентской части"""
+    # формирование datetime с учётом московского часового пояса для клиентской части
     if dt:
         if dt.tzinfo is None:
             # если datetime "naive", приписывается Москву

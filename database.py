@@ -1,4 +1,3 @@
-# database.py
 # база данных
 
 from datetime import datetime
@@ -24,15 +23,6 @@ class Database:
                     "SELECT id FROM users WHERE tg_id = $1",
                     tg_id
                 )
-                
-                '''
-                # если клиента не существует - добавляем его в бд
-                if not client_id:
-                    client_id = await conn.fetchval(
-                        "INSERT INTO clients (tg_id) VALUES ($1) RETURNING id",
-                        tg_id
-                    )
-                '''
                 
                 # обновляем имя, если контакт с таким телефоном уже существует, иначе добавляем новый контакт
                 contact_id = await conn.fetchval(
@@ -404,7 +394,7 @@ class Database:
             )
             
     async def get_client_id_by_order_id(self, order_id: int):
-        """получение tg_id клиента по ID заявки"""
+        # получение tg_id клиента по ID заявки
         async with self.pool.acquire() as conn:
             result = await conn.fetchval(
                 """SELECT u.tg_id 

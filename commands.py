@@ -1,7 +1,6 @@
 # commands.py
 
 from aiogram.types import BotCommand, BotCommandScopeDefault, BotCommandScopeChat
-# from config import ADMIN_IDS
 from database import db
 
 async def set_commands(bot):

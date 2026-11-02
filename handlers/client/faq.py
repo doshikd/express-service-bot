@@ -1,5 +1,3 @@
-# handlers/client/faq.py
-
 from aiogram import Router, F, Bot
 from aiogram.types import Message, ReplyKeyboardMarkup, KeyboardButton, InputMediaPhoto, InputMediaVideo, CallbackQuery
 from aiogram.utils.keyboard import InlineKeyboardBuilder
@@ -35,12 +33,6 @@ async def send_question_to_admins(bot: Bot, user_id: int, username: str, questio
         f"{user_info}\n\n"
         f"{question['question_text']}"
     )
-    
-    '''
-    # Добавляем информацию о медиа, если они есть
-    if question['media_ids']:
-        text += f"\n\n📎 Прикреплено {len(question['media_ids'])} медиа-файлов"
-    '''
     
     # создание клавиатуры
     builder = InlineKeyboardBuilder()
@@ -373,17 +365,6 @@ async def handle_reply_album(message: Message, state: FSMContext, bot: Bot):
         except:
             pass
         
-        '''
-        # Удаляем оригинальное сообщение с вопросом
-        try:
-            await bot.delete_message(
-                chat_id=message.chat.id,
-                message_id=data['original_message_id']
-            )
-        except:
-            pass
-        '''
-        
         await message.answer(
             text=ClientMessages.FAQ['answer_sent'],
             parse_mode='HTML', 
@@ -429,17 +410,6 @@ async def handle_reply_single_media(message: Message, state: FSMContext, bot: Bo
         except:
             pass
         
-        '''
-        # Удаляем оригинальное сообщение с вопросом
-        try:
-            await bot.delete_message(
-                chat_id=message.chat.id,
-                message_id=data['original_message_id']
-            )
-        except:
-            pass
-        '''
-        
         await message.answer(
             text=ClientMessages.FAQ['answer_sent'],
             parse_mode='HTML', 
@@ -475,17 +445,6 @@ async def handle_reply_text(message: Message, state: FSMContext, bot: Bot):
             )
         except:
             pass
-        
-        '''
-        # Удаляем оригинальное сообщение с вопросом
-        try:
-            await bot.delete_message(
-                chat_id=message.chat.id,
-                message_id=data['original_message_id']
-            )
-        except:
-            pass
-        '''
         
         await message.answer(
             text=ClientMessages.FAQ['answer_sent'],

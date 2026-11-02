@@ -1,4 +1,3 @@
-# handlers/admin/orders/order_search.py
 # обработчики поиска заявок
 
 from aiogram import Router, F

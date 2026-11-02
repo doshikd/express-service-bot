@@ -1,5 +1,3 @@
-# keyboards/admin/orders_filter.py
-
 from aiogram.types import ReplyKeyboardMarkup, KeyboardButton
 
 orders_filter_keyboard = ReplyKeyboardMarkup(

@@ -1,5 +1,3 @@
-# states/admin/orders.py
-
 from aiogram.fsm.state import State, StatesGroup
 
 class OrdersStates(StatesGroup):

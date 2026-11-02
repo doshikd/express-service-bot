@@ -1,4 +1,3 @@
-# keyboards/client/repair.py
 # клавиатуры для записи на ремонт
 
 from aiogram.types import ReplyKeyboardMarkup, KeyboardButton
