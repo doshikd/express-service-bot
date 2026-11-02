@@ -1,0 +1,39 @@
+# Environment variables (секреты — НЕ заливать на GitHub!)
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# Virtual environment
+venv/
+env/
+.venv/
+ENV/
+
+# PyCharm / JetBrains IDE
+.idea/
+
+# VS Code
+.vscode/
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+*.egg
+
+# Logs
+*.log
+
+# Database files
+*.db
+*.sqlite3
+
+# OS
+.DS_Store
+Thumbs.db
