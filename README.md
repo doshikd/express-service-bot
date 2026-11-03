@@ -81,7 +81,7 @@ Telegram-бот для автоматизации работы сервисно�
 ├── database.py              # Все запросы к PostgreSQL (asyncpg)
 ├── texts.py                 # Все тексты и сообщения бота
 ├── commands.py              # Регистрация команд в меню Telegram
-├── config.py                # Конфигурация — читает BOT_TOKEN и DATABASE_URL из .env
+├── config.py                # Конфигурация - читает BOT_TOKEN и DATABASE_URL из .env
 └── main.py                  # Точка входа, подключение роутеров и запуск polling
 ```
 
@@ -89,9 +89,9 @@ Telegram-бот для автоматизации работы сервисно�
 
 ## 🛠️ Технологии
 
-- **[aiogram 3](https://docs.aiogram.dev/)** — асинхронный фреймворк для Telegram Bot API
-- **[asyncpg](https://magicstack.github.io/asyncpg/)** — асинхронный драйвер PostgreSQL
-- **[python-dotenv](https://pypi.org/project/python-dotenv/)** — управление переменными окружения
-- **PostgreSQL** — база данных
+- **[aiogram 3](https://docs.aiogram.dev/)** - асинхронный фреймворк для Telegram Bot API
+- **[asyncpg](https://magicstack.github.io/asyncpg/)** - асинхронный драйвер PostgreSQL
+- **[python-dotenv](https://pypi.org/project/python-dotenv/)** - управление переменными окружения
+- **[PostgreSQL](https://www.postgresql.org/docs/)** - база данных
 
 ---
