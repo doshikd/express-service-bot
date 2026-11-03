@@ -1,17 +1,35 @@
 # обработчики для ремонта
 
-from aiogram import Router, F
+from aiogram import Router, F, Bot
 from aiogram.types import Message, ReplyKeyboardRemove, ReplyKeyboardMarkup, KeyboardButton
 from keyboards.client.common import reply_keyboard
 from keyboards.client.repair import device_keyboard, DEVICE_TYPES, laptop_brands_keyboard, phone_tablet_brands_keyboard, PHONE_TABLET_BRANDS, LAPTOP_BRANDS, confirm_keyboard, edit_menu_keyboard, edit_device_keyboard
 from aiogram.fsm.context import FSMContext 
 from states.client.repair import RepairOrder
-from texts import ClientMessages, BACK
+from texts import ClientMessages, AdminMessages, BACK
 from database import db
 from datetime import datetime
 from utils.album_buffer import add_to_album_buffer
 
 router = Router()
+
+
+async def notify_admins_new_order(bot: Bot, order: dict):
+    # отправка уведомления о новой заявке всем админам (без кнопок)
+    from handlers.admin.orders.common import format_order_text
+    admins = await db.get_admins()
+    if not admins:
+        return
+    text = AdminMessages.ORDERS['new_order_notification'] + format_order_text(order)
+    for admin in admins:
+        try:
+            await bot.send_message(
+                chat_id=admin['admin_id'],
+                text=text,
+                parse_mode='HTML'
+            )
+        except Exception:
+            pass
 
 # константы для ограничений длины 
 MAX_DEVICE_TYPE_BRAND_LENGTH = 50
@@ -378,7 +396,7 @@ async def process_contacts(message: Message, state: FSMContext):
         await message.answer(ClientMessages.REPAIR['invalid_phone'].format(error=e), parse_mode='HTML')
     
 @router.message(RepairOrder.CONFIRM_ORDER, F.text == '✅ Подтвердить заявку')
-async def confirm_order(message: Message, state: FSMContext):
+async def confirm_order(message: Message, state: FSMContext, bot: Bot):
     data = await state.get_data()
     user = message.from_user
         
@@ -406,6 +424,14 @@ async def confirm_order(message: Message, state: FSMContext):
     )
     
     order_number = await db.get_order_number(order_id)
+
+    # уведомление всех админов о новой заявке (без кнопок)
+    try:
+        order = await db.get_order_by_id(order_id)
+        if order:
+            await notify_admins_new_order(bot, order)
+    except Exception:
+        pass
     
     await state.clear()
     

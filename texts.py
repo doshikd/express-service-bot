@@ -229,6 +229,7 @@ class AdminMessages:
     
     # текста для списков заявок
     ORDERS = {
+        'new_order_notification': '<tg-emoji emoji-id="5242628160297641831">🔔</tg-emoji> <b>Новая заявка!</b>\n\n',
         'filter_choice': '<tg-emoji emoji-id="5431736674147114227">🗂️</tg-emoji> Выберите фильтр для заявок',
         'no_orders': '<tg-emoji emoji-id="5465665476971471368">❌</tg-emoji> Нет заявок с таким статусом',
         'back': 'Для возврата к заявке нажмите кнопку ниже <tg-emoji emoji-id="5470177992950946662">👇</tg-emoji>',
